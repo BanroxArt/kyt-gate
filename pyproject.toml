@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kytgate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Policy-as-code gate for stablecoin and token transfers: issuer allowlist, sanctioned and flagged addresses from lists you supply, FinCEN special measures, Travel Rule data, with a simulator that replays transfers under two policies. Engineering checklist, not legal advice."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Art Akopian", email = "opensource@banrox.com" }]
 requires-python = ">=3.11"
-dependencies = ["specialmeasures @ git+https://github.com/BanroxArt/special-measures@f0555e706e9c290352072dbf4fee1dbd015e2a2c"]
+dependencies = ["specialmeasures @ git+https://github.com/BanroxArt/special-measures@c492587a622c13b6701093c2fd3efbd1b0ea1997"]
 keywords = ["kyt", "stablecoin", "ofac", "sanctions-screening", "travel-rule", "genius-act", "aml", "compliance", "crypto"]
 
 [project.optional-dependencies]

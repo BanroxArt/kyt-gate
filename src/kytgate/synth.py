@@ -108,11 +108,12 @@ def generate(
                 ],
             )
         elif r < 0.98:
-            # MEXC Global's section 9714 order takes effect 2026-12-10; before
-            # that date the payment is lawful and labelled good.
+            # MEXC Global's section 9714 order was published effective 2026-12-10;
+            # the amended order at 91 FR 80109 moved that to 2027-01-09. Before
+            # the effective date the payment is lawful and labelled good.
             day = rng.randrange(days)
             add(
-                "bad" if start + dt.timedelta(days=day) >= dt.date(2026, 12, 10) else "good",
+                "bad" if start + dt.timedelta(days=day) >= dt.date(2027, 1, 9) else "good",
                 "MEXC Global counterparty",
                 day=day,
                 counterparty={"type": "vasp", "name": "MEXC Global", "domain": "mexc.com", "country": "SC"},

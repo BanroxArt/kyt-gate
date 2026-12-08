@@ -57,14 +57,24 @@ def test_exposure_thresholds(base: Policy) -> None:
 MEXC = {"type": "vasp", "name": "MEXC Global", "domain": "mexc.com", "country": "SC"}
 
 
+def _sm(d):  # type: ignore[no-untyped-def]
+    return next(f for f in d.findings if f.rule == "KG-SPECIAL-MEASURE")
+
+
 def test_special_measure_follows_the_effective_date(base: Policy) -> None:
     tr = {"originator": True, "beneficiary": True}
-    before = evaluate(tx(ts="2026-12-09T23:59:00Z", counterparty=MEXC, travel_rule=tr), base)
-    after = evaluate(tx(ts="2026-12-10T00:00:00Z", counterparty=MEXC, travel_rule=tr), base)
-    assert before.rules() == after.rules() == {"KG-SPECIAL-MEASURE"}
-    assert before.action == "review" and "pending" in before.findings[0].detail
-    assert after.action == "reject" and "in_force" in after.findings[0].detail
-    assert "9714" in after.findings[0].source
+    # Published effective 2026-12-10, extended to 2027-01-09 (91 FR 80109).
+    old_date = evaluate(tx(ts="2026-12-10T00:00:00Z", counterparty=MEXC, travel_rule=tr), base)
+    assert old_date.rules() == {"KG-SPECIAL-MEASURE"}
+    assert old_date.action == "review" and "pending" in _sm(old_date).detail
+    # In January the example lists are also past their freshness limit, so
+    # only the special-measure finding is compared here.
+    before = evaluate(tx(ts="2027-01-08T23:59:00Z", counterparty=MEXC, travel_rule=tr), base)
+    after = evaluate(tx(ts="2027-01-09T00:00:00Z", counterparty=MEXC, travel_rule=tr), base)
+    assert "pending" in _sm(before).detail and _sm(before).action == "review"
+    assert "in_force" in _sm(after).detail and _sm(after).action == "reject"
+    assert after.action == "reject"
+    assert "9714" in _sm(after).source
     plain = evaluate(
         tx(
             counterparty={"type": "vasp", "name": "Example Exchange A", "domain": "exchange-a.example"},
