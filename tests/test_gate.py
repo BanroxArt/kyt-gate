@@ -85,6 +85,24 @@ def test_special_measure_follows_the_effective_date(base: Policy) -> None:
     assert plain.action == "allow"
 
 
+def test_bare_ubl_name_goes_to_review_only_without_a_country(base: Policy) -> None:
+    tr = {"originator": True, "beneficiary": True}
+
+    def sm_rules(**cp: str) -> tuple[str, set[str]]:
+        c = {"type": "vasp", "name": "United Bank Limited", **cp}
+        d = evaluate(tx(ts="2026-12-10T00:00:00Z", counterparty=c, travel_rule=tr), base)
+        return d.action, d.rules() & {"KG-SPECIAL-MEASURE"}
+
+    # The proposal covers only the UAE branches; a bare name may be the excluded parent.
+    assert sm_rules() == ("review", {"KG-SPECIAL-MEASURE"})
+    assert sm_rules(country="PK")[1] == set()
+    assert sm_rules(country="GB")[1] == set()
+    assert sm_rules(name="UBL Karachi")[1] == set()
+    # A proposal only is , which the example policy allows.
+    assert sm_rules(country="AE")[0] == "allow"
+    assert sm_rules(name="UBL Bur Dubai") == ("allow", {"KG-SPECIAL-MEASURE"})
+
+
 def test_travel_rule_threshold(base: Policy) -> None:
     vasp = {"type": "vasp", "name": "Example Exchange A"}
     assert evaluate(tx(amount_cents=299_999, counterparty=vasp), base).action == "allow"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-08)
+
+- special-measures pinned to 0.1.2. A counterparty named only `United Bank Limited` with no country now goes to review under the example policy (FinCEN's proposed measure covers the UAE branches only, and the bare name may be the Pakistan parent); with country `PK` or any country other than `AE` there is no finding. Names like `UBL Bur Dubai` or `United Bank Ltd Deira Dubai` match the UAE proposal, which is `watch`, and the example policy allows `watch`.
+
 ## 0.1.1 (2026-12-08)
 
 - special-measures pinned to the registry update that records FinCEN's amended MEXC Global order, signed 2026-12-04 and published 2026-12-08 (91 FR 80109): the effective date moved from 2026-12-10 to 2027-01-09. The Federal Register API's `effective_on` for that document (2026-11-10) does not match its DATES text; the registry uses the DATES text. On 0.1.0 a MEXC transfer dated 2026-12-10 or later would have been rejected under the example policy; it is now `pending` and goes to review until 2027-01-09.
