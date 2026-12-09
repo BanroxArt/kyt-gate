@@ -13,8 +13,8 @@ authors:
     orcid: "https://orcid.org/0009-0005-9105-2459"
 repository-code: https://github.com/BanroxArt/kyt-gate
 license: MIT
-version: 0.1.2
-date-released: 2026-12-08
+version: 0.1.3
+date-released: 2026-12-09
 keywords:
   - stablecoin
   - kyt

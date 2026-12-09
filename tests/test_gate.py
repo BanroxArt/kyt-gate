@@ -103,6 +103,29 @@ def test_bare_ubl_name_goes_to_review_only_without_a_country(base: Policy) -> No
     assert sm_rules(name="UBL Bur Dubai") == ("allow", {"KG-SPECIAL-MEASURE"})
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "United Bank Limited Lahore Branch",
+        "United Bank Limited Lahore UAE",
+        "United Bank Limited Karachi",
+        "United Bank Limited Islamabad Branch",
+        "United Bank Limited Peshawar",
+        "United Bank Limited Pakistan",
+    ],
+)
+@pytest.mark.parametrize("country", ["", "AE", "PK"])
+def test_pakistani_place_in_the_ubl_name_gives_no_finding(base: Policy, name: str, country: str) -> None:
+    # special-measures 0.1.3: a Pakistani place in the name rules out the UAE proposal even
+    # when the country is AE. On 0.1.2 these names with AE raised KG-SPECIAL-MEASURE.
+    tr = {"originator": True, "beneficiary": True}
+    c = {"type": "vasp", "name": name}
+    if country:
+        c["country"] = country
+    d = evaluate(tx(ts="2026-12-10T00:00:00Z", counterparty=c, travel_rule=tr), base)
+    assert "KG-SPECIAL-MEASURE" not in d.rules(), (name, country)
+
+
 def test_travel_rule_threshold(base: Policy) -> None:
     vasp = {"type": "vasp", "name": "Example Exchange A"}
     assert evaluate(tx(amount_cents=299_999, counterparty=vasp), base).action == "allow"

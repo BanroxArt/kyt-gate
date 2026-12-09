@@ -16,7 +16,7 @@ Primary sources only. Checked on 2026-11-16.
 - 31 CFR 1010.410(f), the Travel Rule, $3,000: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410
 - FIN-2019-G001, application of FinCEN's regulations to certain business models involving convertible virtual currencies: https://www.fincen.gov/sites/default/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf
 - Order on MEXC Global under 31 U.S.C. 9714, 91 FR 72420, published effective 2026-12-10: https://www.federalregister.gov/d/2026-22962
-- Amended order extending the MEXC Global effective date to 2027-01-09, signed 2026-12-04, 91 FR 80109 (published 2026-12-08; the Federal Register API lists `effective_on` 2026-11-10, which does not match the DATES text): https://www.federalregister.gov/d/2026-24887
+- Amended order extending the MEXC Global effective date to 2027-01-09, signed 2026-12-04, 91 FR 80109 (published 2026-12-08; on 2026-12-08 the Federal Register API listed `effective_on` 2026-11-10, which did not match the DATES text; checked 2026-12-09, it lists `effective_on` 2027-01-09, which agrees): https://www.federalregister.gov/d/2026-24887
 - Withdrawal of the proposed special measure on CVC mixing, 91 FR 63513, 2026-10-06: https://www.federalregister.gov/d/2026-20429
 - All other special measures: the registry in https://github.com/BanroxArt/special-measures, which cites each Federal Register document.
 
