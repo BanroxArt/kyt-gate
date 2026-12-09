@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Art Akopian", email = "opensource@banrox.com" }]
 requires-python = ">=3.11"
-dependencies = ["specialmeasures @ git+https://github.com/BanroxArt/special-measures@c492587a622c13b6701093c2fd3efbd1b0ea1997"]
+dependencies = ["specialmeasures @ git+https://github.com/BanroxArt/special-measures@8e6044954b79214ac89d3fbc54dc58ef516d6179"]
 keywords = ["kyt", "stablecoin", "ofac", "sanctions-screening", "travel-rule", "genius-act", "aml", "compliance", "crypto"]
 
 [project.optional-dependencies]

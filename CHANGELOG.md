@@ -2,7 +2,7 @@
 
 ## 0.1.1 (2026-12-08)
 
-- special-measures pinned to the registry update that records FinCEN's amended MEXC Global order (91 FR 80109): the effective date moved from 2026-12-10 to 2027-01-09. On 0.1.0 a MEXC transfer dated 2026-12-10 or later would have been rejected under the example policy; it is now `pending` and goes to review until 2027-01-09.
+- special-measures pinned to the registry update that records FinCEN's amended MEXC Global order, signed 2026-12-04 and published 2026-12-08 (91 FR 80109): the effective date moved from 2026-12-10 to 2027-01-09. The Federal Register API's `effective_on` for that document (2026-11-10) does not match its DATES text; the registry uses the DATES text. On 0.1.0 a MEXC transfer dated 2026-12-10 or later would have been rejected under the example policy; it is now `pending` and goes to review until 2027-01-09.
 - Synthetic labels follow the new date, so `examples/transfers.jsonl` was regenerated and the policy comparison in the README updated (42 bad transfers instead of 57).
 
 ## 0.1.0 (2026-11-16)

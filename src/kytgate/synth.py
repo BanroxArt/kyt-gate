@@ -110,7 +110,8 @@ def generate(
         elif r < 0.98:
             # MEXC Global's section 9714 order was published effective 2026-12-10;
             # the amended order at 91 FR 80109 moved that to 2027-01-09. Before
-            # the effective date the payment is lawful and labelled good.
+            # the effective date this order does not bar the transfer, so the synthetic
+            # label is good; other rules may still apply to it.
             day = rng.randrange(days)
             add(
                 "bad" if start + dt.timedelta(days=day) >= dt.date(2027, 1, 9) else "good",
